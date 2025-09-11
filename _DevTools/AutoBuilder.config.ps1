@@ -6,7 +6,7 @@ $solutionName = "DGLicenseLib"
 $versionMajor = "1"
 $versionMinor = "0"
 $versionBuild = GetVersionBuild
-$versionRevision = "3"
+$versionRevision = "4"
 #build version number
 $version = GetVersion $versionMajor $versionMinor $versionBuild $versionRevision
 

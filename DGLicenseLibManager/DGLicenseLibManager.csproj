@@ -4,9 +4,9 @@
     <OutputType>WinExe</OutputType>
     <UseWindowsForms>true</UseWindowsForms>
     <RootNamespace>DG.LicenseLib.Manager</RootNamespace>
-    <Version>1.0.30115.3</Version>
-    <AssemblyVersion>1.0.30115.3</AssemblyVersion>
-    <FileVersion>1.0.30115.3</FileVersion>
+    <Version>1.0.30911.4</Version>
+    <AssemblyVersion>1.0.30911.4</AssemblyVersion>
+    <FileVersion>1.0.30911.4</FileVersion>
     <ApplicationIcon>ico_dglicenselib.ico</ApplicationIcon>
     <Title>DGLicenseLibManager</Title>
     <Description>.NET License Manager software</Description>

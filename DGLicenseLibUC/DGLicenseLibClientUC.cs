@@ -156,7 +156,8 @@ namespace DG.LicenseLib.UC
             if (isvalidlicensekey && license != null)
             {
                 label_expiredate.Visible = true;
-                dateTimePicker_expiredate.Visible = !(((DGLicenseLib.License)license).ExpireDate == null);
+                dateTimePicker_expiredate.Visible = (((DGLicenseLib.License)license).ExpireDate != null);
+                dateTimePicker_expiredate.Value = ((DGLicenseLib.License)license).ExpireDate != null ? (DateTime)(((DGLicenseLib.License)license).ExpireDate) : DateTime.UtcNow;
                 label_expiredatenone.Visible = (((DGLicenseLib.License)license).ExpireDate == null);
 
                 this.ActiveControl = button_save;

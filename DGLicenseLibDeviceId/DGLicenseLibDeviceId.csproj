@@ -5,10 +5,10 @@
     <RootNamespace>DG.LicenseLib.DeviceId</RootNamespace>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
     <AssemblyName>DGLicenseLibDeviceId</AssemblyName>
-    <Version>1.0.30115.3</Version>
-    <AssemblyVersion>1.0.30115.3</AssemblyVersion>
-    <FileVersion>1.0.30115.3</FileVersion>
-    <PackageVersion>1.0.30115.3</PackageVersion>
+    <Version>1.0.30911.4</Version>
+    <AssemblyVersion>1.0.30911.4</AssemblyVersion>
+    <FileVersion>1.0.30911.4</FileVersion>
+    <PackageVersion>1.0.30911.4</PackageVersion>
     <Title>DGLicenseLibDeviceId</Title>
     <Description>Unique device Id generator for DG.LicenseLib</Description>
     <Product>DGLicenseLibDeviceId</Product>
