@@ -51,11 +51,11 @@ namespace DG.LicenseLib.Test
             string message = RandomString(32768);
             string signedMessage = DGLicenseLib.Sign(privateKey1, message);
 
-            Assert.IsTrue(DGLicenseLib.Verify(publicKey1, message, signedMessage));
+            Assert.That(DGLicenseLib.Verify(publicKey1, message, signedMessage), Is.EqualTo(true));
 
             string signedMessage2 = DGLicenseLib.Sign(privateKey2, message);
-            Assert.IsFalse(DGLicenseLib.Verify(publicKey1, message, signedMessage2));
-            Assert.IsTrue(DGLicenseLib.Verify(publicKey2, message, signedMessage2));
+            Assert.That(DGLicenseLib.Verify(publicKey1, message, signedMessage2), Is.EqualTo(false));
+            Assert.That(DGLicenseLib.Verify(publicKey2, message, signedMessage2), Is.EqualTo(true));
         }
 
         [Test]
@@ -108,10 +108,10 @@ namespace DG.LicenseLib.Test
             string licensepayload = DGLicenseLib.BuildLicensePayload(null, _deviceId, null);
 
             string licenseKey = null;
-            Assert.IsTrue(DGLicenseLib.SignLicensePayload(privateKey, licensepayload, out licenseKey));
+            Assert.That(DGLicenseLib.SignLicensePayload(privateKey, licensepayload, out licenseKey), Is.EqualTo(true));
             Assert.IsNotNull(licenseKey);
 
-            Assert.IsFalse(DGLicenseLib.SignLicensePayload(privateKey, licensepayload + " invalid", out licenseKey));
+            Assert.That(DGLicenseLib.SignLicensePayload(privateKey, licensepayload + " invalid", out licenseKey), Is.EqualTo(false));
             Assert.IsNull(licenseKey);
         }
 
@@ -131,44 +131,44 @@ namespace DG.LicenseLib.Test
             string licenseKey = null;
 
             licensepayload = DGLicenseLib.BuildLicensePayload(DateTime.UtcNow.AddDays(100), _deviceId, null);
-            Assert.IsTrue(DGLicenseLib.SignLicensePayload(privateKey1, licensepayload, out licenseKey));
-            Assert.IsTrue(DGLicenseLib.IsLicensePayloadValid(publicKey1, licensepayload, licenseKey, _deviceId, out license));
+            Assert.That(DGLicenseLib.SignLicensePayload(privateKey1, licensepayload, out licenseKey), Is.EqualTo(true));
+            Assert.That(DGLicenseLib.IsLicensePayloadValid(publicKey1, licensepayload, licenseKey, _deviceId, out license), Is.EqualTo(true));
             Assert.NotNull(license);
 
             string licenseExpired = DGLicenseLib.BuildLicensePayload(DateTime.UtcNow.Date.AddDays(-10), _deviceId, null);
-            Assert.IsTrue(DGLicenseLib.SignLicensePayload(privateKey1, licenseExpired, out licenseKey));
-            Assert.IsFalse(DGLicenseLib.IsLicensePayloadValid(publicKey1, licenseExpired, licenseKey, _deviceId, out license));
+            Assert.That(DGLicenseLib.SignLicensePayload(privateKey1, licenseExpired, out licenseKey), Is.EqualTo(true));
+            Assert.That(DGLicenseLib.IsLicensePayloadValid(publicKey1, licenseExpired, licenseKey, _deviceId, out license), Is.EqualTo(false));
             Assert.IsNull(license);
 
             licensepayload = DGLicenseLib.BuildLicensePayload(null, _deviceId, null);
-            Assert.IsTrue(DGLicenseLib.SignLicensePayload(privateKey1, licensepayload, out licenseKey));
-            Assert.IsFalse(DGLicenseLib.IsLicensePayloadValid(publicKey2, licensepayload, licenseKey, _deviceId, out license));
+            Assert.That(DGLicenseLib.SignLicensePayload(privateKey1, licensepayload, out licenseKey), Is.EqualTo(true));
+            Assert.That(DGLicenseLib.IsLicensePayloadValid(publicKey2, licensepayload, licenseKey, _deviceId, out license), Is.EqualTo(false));
             Assert.IsNull(license);
 
             string licenseCounterfit = DGLicenseLib.BuildLicensePayload(DateTime.UtcNow.AddDays(500), _deviceId, null);
-            Assert.IsTrue(DGLicenseLib.SignLicensePayload(privateKey1, licensepayload, out licenseKey));
-            Assert.IsFalse(DGLicenseLib.IsLicensePayloadValid(publicKey1, licenseCounterfit, licenseKey, _deviceId, out license));
+            Assert.That(DGLicenseLib.SignLicensePayload(privateKey1, licensepayload, out licenseKey), Is.EqualTo(true));
+            Assert.That(DGLicenseLib.IsLicensePayloadValid(publicKey1, licenseCounterfit, licenseKey, _deviceId, out license), Is.EqualTo(false));
             Assert.IsNull(license);
 
             licensepayload = DGLicenseLib.BuildLicensePayload(DateTime.UtcNow.AddDays(100), _deviceId, null);
-            Assert.IsTrue(DGLicenseLib.SignLicensePayload(privateKey1, licensepayload, out licenseKey));
-            Assert.IsFalse(DGLicenseLib.IsLicensePayloadValid(publicKey1, licensepayload, " counterfix key", _deviceId, out license));
+            Assert.That(DGLicenseLib.SignLicensePayload(privateKey1, licensepayload, out licenseKey), Is.EqualTo(true));
+            Assert.That(DGLicenseLib.IsLicensePayloadValid(publicKey1, licensepayload, " counterfix key", _deviceId, out license), Is.EqualTo(false));
             Assert.IsNull(license);
 
             string licenseKeyOtherSoftware;
             licensepayload = DGLicenseLib.BuildLicensePayload(DateTime.UtcNow.AddDays(100), _deviceId, null);
-            Assert.IsTrue(DGLicenseLib.SignLicensePayload(privateKey2, licensepayload, out licenseKeyOtherSoftware));
-            Assert.IsFalse(DGLicenseLib.IsLicensePayloadValid(publicKey1, licensepayload, licenseKeyOtherSoftware, _deviceId, out license));
+            Assert.That(DGLicenseLib.SignLicensePayload(privateKey2, licensepayload, out licenseKeyOtherSoftware), Is.EqualTo(true));
+            Assert.That(DGLicenseLib.IsLicensePayloadValid(publicKey1, licensepayload, licenseKeyOtherSoftware, _deviceId, out license), Is.EqualTo(false));
             Assert.IsNull(license);
 
             licensepayload = DGLicenseLib.BuildLicensePayload(DateTime.UtcNow.AddDays(100), _deviceId, null);
-            Assert.IsTrue(DGLicenseLib.SignLicensePayload(privateKey1, licensepayload, out licenseKey));
-            Assert.IsFalse(DGLicenseLib.IsLicensePayloadValid(publicKey1, licensepayload, licenseKey, "other device id", out license));
+            Assert.That(DGLicenseLib.SignLicensePayload(privateKey1, licensepayload, out licenseKey), Is.EqualTo(true));
+            Assert.That(DGLicenseLib.IsLicensePayloadValid(publicKey1, licensepayload, licenseKey, "other device id", out license), Is.EqualTo(false));
             Assert.IsNull(license);
 
             licensepayload = DGLicenseLib.BuildLicensePayload(DateTime.UtcNow.AddDays(100), null, null);
-            Assert.IsTrue(DGLicenseLib.SignLicensePayload(privateKey1, licensepayload, out licenseKey));
-            Assert.IsTrue(DGLicenseLib.IsLicensePayloadValid(publicKey1, licensepayload, licenseKey, "other device id", out license));
+            Assert.That(DGLicenseLib.SignLicensePayload(privateKey1, licensepayload, out licenseKey), Is.EqualTo(true));
+            Assert.That(DGLicenseLib.IsLicensePayloadValid(publicKey1, licensepayload, licenseKey, "other device id", out license), Is.EqualTo(true));
             Assert.NotNull(license);
         }
 
@@ -181,17 +181,17 @@ namespace DG.LicenseLib.Test
 
             string licenseKey = null;
             string licensepayload = DGLicenseLib.BuildLicensePayload(DateTime.UtcNow.AddDays(100), _deviceId, null);
-            Assert.IsTrue(DGLicenseLib.SignLicensePayload(privateKey, licensepayload, out licenseKey));
+            Assert.That(DGLicenseLib.SignLicensePayload(privateKey, licensepayload, out licenseKey), Is.EqualTo(true));
             string license = DGLicenseLib.PackLicense(licensepayload, licenseKey);
             Assert.NotNull(license);
 
             string licensepayloadUnpack;
             string licenseKeyUnpack;
-            Assert.IsTrue(DGLicenseLib.UnPackLicense(license, out licensepayloadUnpack, out licenseKeyUnpack));
+            Assert.That(DGLicenseLib.UnPackLicense(license, out licensepayloadUnpack, out licenseKeyUnpack), Is.EqualTo(true));
             Assert.AreEqual(licensepayload, licensepayloadUnpack);
             Assert.AreEqual(licenseKey, licenseKeyUnpack);
 
-            Assert.IsFalse(DGLicenseLib.UnPackLicense("invalid content", out licensepayloadUnpack, out licenseKeyUnpack));
+            Assert.That(DGLicenseLib.UnPackLicense("invalid content", out licensepayloadUnpack, out licenseKeyUnpack), Is.EqualTo(false));
             Assert.IsNull(licensepayloadUnpack);
             Assert.IsNull(licenseKeyUnpack);
         }
@@ -208,11 +208,11 @@ namespace DG.LicenseLib.Test
 
             string privateKeyUnpack;
             string publicKeyUnpack;
-            Assert.IsTrue(DGLicenseLib.UnPackKeypair(packedkeys, out privateKeyUnpack, out publicKeyUnpack));
+            Assert.That(DGLicenseLib.UnPackKeypair(packedkeys, out privateKeyUnpack, out publicKeyUnpack), Is.EqualTo(true));
             Assert.AreEqual(privateKey, privateKeyUnpack);
             Assert.AreEqual(publicKey, publicKeyUnpack);
 
-            Assert.IsFalse(DGLicenseLib.UnPackKeypair("invalid content", out privateKeyUnpack, out publicKeyUnpack));
+            Assert.That(DGLicenseLib.UnPackKeypair("invalid content", out privateKeyUnpack, out publicKeyUnpack), Is.EqualTo(false));
             Assert.IsNull(privateKeyUnpack);
             Assert.IsNull(publicKeyUnpack);
         }
@@ -255,11 +255,11 @@ namespace DG.LicenseLib.Test
             string licenseRequest = DGLicenseLib.PackLicenseRequest(publicKey, _deviceId);
             string publicUrlKeyHashSplit;
             string deviceIdSplit;
-            Assert.IsTrue(DGLicenseLib.UnPackLicenseRequest(licenseRequest, out publicUrlKeyHashSplit, out deviceIdSplit));
+            Assert.That(DGLicenseLib.UnPackLicenseRequest(licenseRequest, out publicUrlKeyHashSplit, out deviceIdSplit), Is.EqualTo(true));
             Assert.NotNull(publicUrlKeyHashSplit);
             Assert.AreEqual(_deviceId, deviceIdSplit);
 
-            Assert.IsFalse(DGLicenseLib.UnPackLicenseRequest(licenseRequest + ".spliterr", out publicUrlKeyHashSplit, out deviceIdSplit));
+            Assert.That(DGLicenseLib.UnPackLicenseRequest(licenseRequest + ".spliterr", out publicUrlKeyHashSplit, out deviceIdSplit), Is.EqualTo(false));
             Assert.IsNull(publicUrlKeyHashSplit);
             Assert.IsNull(deviceIdSplit);
         }
