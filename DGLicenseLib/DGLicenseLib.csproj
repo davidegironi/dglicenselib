@@ -5,10 +5,10 @@
     <RootNamespace>DG.LicenseLib</RootNamespace>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
     <AssemblyName>DGLicenseLib</AssemblyName>
-    <Version>1.0.32420.4</Version>
-    <AssemblyVersion>1.0.32420.4</AssemblyVersion>
-    <FileVersion>1.0.32420.4</FileVersion>
-    <PackageVersion>1.0.32420.4</PackageVersion>
+    <Version>1.0.32421.4</Version>
+    <AssemblyVersion>1.0.32421.4</AssemblyVersion>
+    <FileVersion>1.0.32421.4</FileVersion>
+    <PackageVersion>1.0.32421.4</PackageVersion>
     <Title>DGLicenseLib</Title>
     <Description>.NET License Manager library</Description>
     <Product>DGLicenseLib</Product>
