@@ -4,9 +4,9 @@
     <OutputType>WinExe</OutputType>
     <UseWindowsForms>true</UseWindowsForms>
     <RootNamespace>DG.LicenseLib.ClientSample</RootNamespace>
-    <Version>1.0.32421.4</Version>
-    <AssemblyVersion>1.0.32421.4</AssemblyVersion>
-    <FileVersion>1.0.32421.4</FileVersion>
+    <Version>1.0.32421.5</Version>
+    <AssemblyVersion>1.0.32421.5</AssemblyVersion>
+    <FileVersion>1.0.32421.5</FileVersion>
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="..\DGLicenseLibDeviceId\DGLicenseLibDeviceId.csproj" />

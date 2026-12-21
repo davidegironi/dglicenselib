@@ -1,12 +1,12 @@
 ﻿**********************
 Windows PowerShell transcript start
-Start time: 20261221090305
+Start time: 20261221090717
 Username: DGIRONI-WIN\david
 RunAs User: DGIRONI-WIN\david
 Configuration Name: 
 Machine: DGIRONI-WIN (Microsoft Windows NT 10.0.26300.0)
 Host Application: powershell -Command & { [Console]::WindowWidth = 150; [Console]::WindowHeight = 50; Start-Transcript out.txt; Import-Module .\Tools\PSake\psake.psm1; Invoke-psake '.\Tools\AutoBuilder\AutoBuilder.ps1' -task CleanWorking; Remove-Module psake; ; Stop-Transcript; exit $lastexitcode}
-Process ID: 21600
+Process ID: 8160
 PSVersion: 5.1.26100.10248
 PSEdition: Desktop
 PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.10248
@@ -28,7 +28,7 @@ Deleting Working Directory
 
 Mode                 LastWriteTime         Length Name
 ----                 -------------         ------ ----
-d-----        12/21/2026   9:03 AM                Working
+d-----        12/21/2026   9:07 AM                Working
 
 
 psake succeeded executing .\Tools\AutoBuilder\AutoBuilder.ps1
@@ -37,19 +37,19 @@ Build Time Report
 ----------------------------------------------------------------------
 Name         Duration     Cached
 ----         --------     ------
-CleanWorking 00:00:00.070  False
-Total:       00:00:00.109  False
+CleanWorking 00:00:00.090  False
+Total:       00:00:00.148  False
 
 Success      : True
 BuildFile    : .\Tools\AutoBuilder\AutoBuilder.ps1
-Duration     : 00:00:00.1090596
+Duration     : 00:00:00.1483448
 Tasks        : {CleanWorking}
 ErrorMessage :
 ErrorRecord  :
-StartedAt    : 12/21/2026 8:03:06 AM
-CompletedAt  : 12/21/2026 8:03:06 AM
+StartedAt    : 12/21/2026 8:07:19 AM
+CompletedAt  : 12/21/2026 8:07:19 AM
 
 **********************
 Windows PowerShell transcript end
-End time: 20261221090306
+End time: 20261221090719
 **********************

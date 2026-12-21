@@ -6,10 +6,10 @@
     <RootNamespace>DG.LicenseLib.UC</RootNamespace>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
     <AssemblyName>DGLicenseLibUC</AssemblyName>
-    <Version>1.0.32421.4</Version>
-    <AssemblyVersion>1.0.32421.4</AssemblyVersion>
-    <FileVersion>1.0.32421.4</FileVersion>
-    <PackageVersion>1.0.32421.4</PackageVersion>
+    <Version>1.0.32421.5</Version>
+    <AssemblyVersion>1.0.32421.5</AssemblyVersion>
+    <FileVersion>1.0.32421.5</FileVersion>
+    <PackageVersion>1.0.32421.5</PackageVersion>
     <Title>DGLicenseLibUC</Title>
     <Description>.NET License Manager User Controls library</Description>
     <Product>DGLicenseLibUC</Product>
