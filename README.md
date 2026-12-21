@@ -34,4 +34,4 @@ DGLicenseLib embeds source code from the following projects:
 ## License
 
 Copyright (c) Davide Gironi, 2022  
-DGLicenseLib is an open source software licensed under the [GPLv3 license](http://opensource.org/licenses/GPL-3.0)
+DGLicenseLib is an open source software licensed under the [GNU Lesser General Public License version 3](https://opensource.org/license/lgpl-3-0)
